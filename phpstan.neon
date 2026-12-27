@@ -1,0 +1,14 @@
+includes:
+    - vendor/bitexpert/phpstan-magento/extension.neon
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+parameters:
+    level: 8
+    paths:
+        - .
+    excludePaths:
+        analyseAndScan:
+            - vendor/*
+        analyse:
+            # Magento\TestFramework ships only inside a Magento install, not with the module's own dependencies in CI
+            - Test/Integration/*
+    treatPhpDocTypesAsCertain: false

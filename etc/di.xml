@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Nfourteen\ViewOnFrontend\Api\ProductPreviewUrlInterface"
+                type="Nfourteen\ViewOnFrontend\Model\ProductPreviewUrl"/>
+
+    <!-- In the admin, UrlInterface means backend URLs. Preview links need storefront URLs. -->
+    <virtualType name="Nfourteen\ViewOnFrontend\Model\FrontendUrlFactory" type="Magento\Framework\UrlFactory">
+        <arguments>
+            <argument name="instanceName" xsi:type="string">Magento\Framework\Url</argument>
+        </arguments>
+    </virtualType>
+    <type name="Nfourteen\ViewOnFrontend\Model\StorefrontUrls">
+        <arguments>
+            <argument name="urlFactory" xsi:type="object">Nfourteen\ViewOnFrontend\Model\FrontendUrlFactory</argument>
+        </arguments>
+    </type>
+
+    <type name="Nfourteen\ViewOnFrontend\Model\PreviewableStoreViews">
+        <arguments>
+            <argument name="conditions" xsi:type="array">
+                <item name="store_is_active"
+                      xsi:type="object">Nfourteen\ViewOnFrontend\Model\StoreViewCondition\StoreIsActive</item>
+                <item name="product_has_page"
+                      xsi:type="object">Nfourteen\ViewOnFrontend\Model\StoreViewCondition\ProductHasPage</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

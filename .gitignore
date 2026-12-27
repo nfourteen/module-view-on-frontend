@@ -1,0 +1,9 @@
+/vendor/
+/composer.lock
+/.phpunit.cache/
+node_modules/
+/Test/e2e/.env
+/Test/e2e/playwright-report/
+/Test/e2e/test-results/
+/playwright-report/
+/test-results/

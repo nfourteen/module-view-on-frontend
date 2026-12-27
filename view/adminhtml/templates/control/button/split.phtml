@@ -1,0 +1,51 @@
+<?php
+/** @var \Nfourteen\ViewOnFrontend\Ui\Component\Control\SplitSecondaryButton $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+$label = (string) $block->getLabel();
+$websites = $block->getWebsites() ?? [];
+?>
+<div <?= /* @noEscape */ $block->getAttributesHtml() ?>>
+    <button title="<?= $escaper->escapeHtmlAttr($label) ?>"
+            class="action-default secondary"
+            data-mage-init="<?= $escaper->escapeHtmlAttr('{"dropdown": {}}') ?>"
+            data-toggle="dropdown"
+            <?= /* @noEscape */ $block->getUiId() ?>>
+        <span><?= $escaper->escapeHtml($label) ?></span>
+    </button>
+    <button title="<?= $escaper->escapeHtmlAttr($label) ?>"
+            class="action-toggle secondary"
+            aria-label="<?= $escaper->escapeHtmlAttr(__('%1 options', $label)) ?>"
+            data-mage-init="<?= $escaper->escapeHtmlAttr('{"dropdown": {}}') ?>"
+            data-toggle="dropdown"
+            <?= /* @noEscape */ $block->getUiId('dropdown') ?>>
+        <span><?= $escaper->escapeHtml(__('Select')) ?></span>
+    </button>
+    <ul class="dropdown-menu" <?= /* @noEscape */ $block->getUiId('dropdown-menu') ?>>
+        <?php if (!$websites): ?>
+            <li class="view-on-frontend-empty"><?= $escaper->escapeHtml($block->getEmptyReason()) ?></li>
+        <?php endif; ?>
+        <?php foreach ($websites as $website): ?>
+            <li class="view-on-frontend-website" role="presentation">
+                <?= $escaper->escapeHtml($website['label']) ?>
+            </li>
+            <?php foreach ($website['stores'] as $store): ?>
+                <?php if (isset($store['reason'])): ?>
+                    <li class="view-on-frontend-store _unavailable">
+                        <span class="item" aria-disabled="true">
+                            <?= $escaper->escapeHtml($store['label']) ?>
+                            <span class="view-on-frontend-reason"><?= $escaper->escapeHtml($store['reason']) ?></span>
+                        </span>
+                    </li>
+                <?php else: ?>
+                    <li class="view-on-frontend-store">
+                        <a class="item"
+                           href="<?= $escaper->escapeUrl($store['url']) ?>"
+                           target="_blank"
+                           rel="noopener noreferrer"><?= $escaper->escapeHtml($store['label']) ?></a>
+                    </li>
+                <?php endif; ?>
+            <?php endforeach; ?>
+        <?php endforeach; ?>
+    </ul>
+</div>

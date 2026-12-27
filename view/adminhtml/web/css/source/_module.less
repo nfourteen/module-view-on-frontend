@@ -1,0 +1,80 @@
+.page-actions-buttons > .actions-split.view-on-frontend {
+    order: -1;
+    z-index: auto;
+
+    &:hover .dropdown-menu {
+        display: block;
+    }
+
+    &:hover,
+    &.active {
+        z-index: @actions-split__z-index;
+
+        > button {
+            background-color: @button-secondary__hover__background-color;
+            border-color: @button-secondary__hover__border-color;
+        }
+
+        .action-toggle:after {
+            transform: rotate(180deg);
+        }
+    }
+
+    .dropdown-menu {
+        margin-top: 0;
+        max-height: 60vh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .view-on-frontend-website {
+        color: @color-gray40;
+        cursor: default;
+        font-size: 1.2rem;
+        font-weight: @font-weight__semibold;
+        letter-spacing: .025em;
+        padding: 1.2rem 1rem .4rem;
+        text-transform: uppercase;
+
+        &:first-child {
+            padding-top: .6rem;
+        }
+    }
+
+    .view-on-frontend-store .item {
+        color: inherit;
+        display: block;
+        padding-left: 2.4rem;
+        text-decoration: none;
+    }
+
+    .view-on-frontend-website,
+    .view-on-frontend-store._unavailable,
+    .view-on-frontend-empty {
+        &:hover,
+        &:active {
+            background-color: transparent;
+        }
+    }
+
+    .view-on-frontend-store._unavailable .item {
+        color: @color-gray40;
+        cursor: default;
+    }
+
+    .view-on-frontend-empty {
+        color: @color-gray40;
+        cursor: default;
+        padding: .6875em 1em;
+    }
+
+    .view-on-frontend-reason {
+        background-color: @color-gray94;
+        border-radius: 2px;
+        color: @color-brownie;
+        display: table;
+        font-size: @font-size__s;
+        margin-top: .3rem;
+        padding: .1rem .6rem;
+    }
+}

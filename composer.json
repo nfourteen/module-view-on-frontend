@@ -1,0 +1,53 @@
+{
+    "name": "nfourteen/module-view-on-frontend",
+    "description": "Adds a View On Frontend button to the admin product edit page that opens the product's storefront page in the store view the admin picks.",
+    "type": "magento2-module",
+    "license": "OSL-3.0",
+    "authors": [
+        {
+            "name": "David Nimorwicz"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/nfourteen/module-view-on-frontend/issues",
+        "source": "https://github.com/nfourteen/module-view-on-frontend",
+        "security": "https://github.com/nfourteen/module-view-on-frontend/security/policy"
+    },
+    "require": {
+        "php": "~8.3.0||~8.4.0||~8.5.0",
+        "magento/framework": "^103.0.9",
+        "magento/module-catalog": "^104.0.9",
+        "magento/module-catalog-url-rewrite": "^100.4.9",
+        "magento/module-store": "^101.1.9",
+        "magento/module-ui": "^101.2.9",
+        "magento/module-url-rewrite": "^102.0.8"
+    },
+    "require-dev": {
+        "bitexpert/phpstan-magento": "^0.45",
+        "magento/magento-coding-standard": "^42",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpunit/phpunit": "^12.5"
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://mirror.mage-os.org/"
+        }
+    ],
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "magento/composer-dependency-version-audit-plugin": false,
+            "magento/magento-composer-installer": false
+        }
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Nfourteen\\ViewOnFrontend\\": ""
+        }
+    }
+}

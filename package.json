@@ -1,0 +1,10 @@
+{
+  "name": "nfourteen-view-on-frontend-e2e",
+  "private": true,
+  "description": "End-to-end tests for Nfourteen_ViewOnFrontend.",
+  "license": "OSL-3.0",
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "22.20.7"
+  }
+}
