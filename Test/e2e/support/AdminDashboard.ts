@@ -10,7 +10,7 @@ import { adminFrontName } from './AdminSettings';
  * when it is actually there.
  */
 export async function openAdminDashboard(page: Page): Promise<void> {
-    await page.goto(adminFrontName(), { waitUntil: 'networkidle' });
+    await page.goto(await adminPath(page), { waitUntil: 'networkidle' });
 
     const notification = page.locator('.modal-popup.admin-usage-notification._show');
     if ((await notification.count()) === 0) {
@@ -19,4 +19,15 @@ export async function openAdminDashboard(page: Page): Promise<void> {
 
     await notification.getByRole('button', { name: "Don't Allow" }).click();
     await expect(notification).toBeHidden();
+}
+
+/**
+ * Magento scopes the admin session cookie to the admin's own path, which is `/index.php/admin` on a store
+ * without web server rewrites, such as the one graycore's CI installs. A page opened at any other path
+ * gets no session and lands on the sign-in form.
+ */
+async function adminPath(page: Page): Promise<string> {
+    const session = (await page.context().cookies()).find((cookie) => cookie.name === 'admin');
+
+    return session?.path ?? adminFrontName();
 }
