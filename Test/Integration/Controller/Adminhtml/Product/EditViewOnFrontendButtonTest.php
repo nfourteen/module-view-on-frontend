@@ -51,6 +51,17 @@ use Nfourteen\ViewOnFrontend\Model\ProductPreviewUrl;
 ]
 class EditViewOnFrontendButtonTest extends AbstractBackendController
 {
+    /**
+     * The button is on Magento's product edit page, which Magento_Catalog::products guards. The parent's
+     * testAclHasAccess and testAclNoAccess dispatch this page with and without that resource.
+     *
+     * @var string
+     */
+    protected $resource = 'Magento_Catalog::products';
+
+    /** @var string */
+    protected $uri = 'backend/catalog/product/edit';
+
     /** @var DataFixtureStorage|null */
     private ?DataFixtureStorage $fixtures = null;
 

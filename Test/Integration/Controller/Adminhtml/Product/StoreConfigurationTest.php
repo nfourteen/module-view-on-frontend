@@ -65,6 +65,17 @@ use Nfourteen\ViewOnFrontend\Api\ProductPreviewUrlInterface;
 ]
 class StoreConfigurationTest extends AbstractBackendController
 {
+    /**
+     * The button is on Magento's product edit page, which Magento_Catalog::products guards. The parent's
+     * testAclHasAccess and testAclNoAccess dispatch this page with and without that resource.
+     *
+     * @var string
+     */
+    protected $resource = 'Magento_Catalog::products';
+
+    /** @var string */
+    protected $uri = 'backend/catalog/product/edit';
+
     /** @var callable[] */
     private array $cleanUp = [];
 
