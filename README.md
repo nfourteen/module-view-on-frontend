@@ -11,9 +11,10 @@ URL.
 
 ## Compatibility
 
-PHP 8.3, 8.4 or 8.5, with Magento Open Source 2.4.9 or a Mage-OS release built on it (`magento/framework`
-^103.0.9). CI runs the check-extension workflow on the currently supported Mage-OS releases, today Mage-OS 4.2.0
-on PHP 8.5. Developed on Magento Open Source 2.4.9.
+Magento Open Source 2.4.8 or 2.4.9, or a Mage-OS release built on either (`magento/framework` ^103.0.8), on
+PHP 8.3, 8.4 or 8.5. CI runs the check-extension workflow on every supported release from 2.4.8 up: today Magento
+Open Source 2.4.8-p5 on PHP 8.4, Magento Open Source 2.4.9 and Mage-OS 4.2.0 on PHP 8.5, and Mage-OS Minimal
+4.2.0. PHP 8.3 is not run in CI. Developed on Magento Open Source 2.4.9.
 
 | Target | Status |
 |---|---|
